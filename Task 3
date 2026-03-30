@@ -1,0 +1,64 @@
+import time
+import random
+import matplotlib.pyplot as plt
+
+
+
+def fractional_knapsack(weights, values, capacity):
+    items = []
+
+    
+    for i in range(len(weights)):
+        ratio = values[i] / weights[i]
+        items.append((ratio, weights[i], values[i]))
+
+   
+    items.sort(reverse=True)
+
+    total_value = 0
+
+    for ratio, weight, value in items:
+        if capacity >= weight:
+            capacity -= weight
+            total_value += value
+        else:
+            total_value += ratio * capacity
+            break
+
+    return total_value
+
+
+
+weights = [10, 20, 30]
+values = [60, 100, 120]
+capacity = 50
+
+print("Maximum Value:", fractional_knapsack(weights, values, capacity))
+
+
+
+
+sizes = [10, 20, 30, 40, 50, 60, 70]
+times = []
+
+for size in sizes:
+    weights = [random.randint(1, 50) for _ in range(size)]
+    values = [random.randint(10, 200) for _ in range(size)]
+    capacity = 100
+
+    start = time.perf_counter()
+    fractional_knapsack(weights, values, capacity)
+    times.append(time.perf_counter() - start)
+
+
+
+
+plt.figure(figsize=(8,5))
+plt.plot(sizes, times, marker='o')
+
+plt.xlabel("Number of Items")
+plt.ylabel("Time (seconds)")
+plt.title("Fractional Knapsack (Greedy) Performance")
+plt.grid()
+
+plt.show()

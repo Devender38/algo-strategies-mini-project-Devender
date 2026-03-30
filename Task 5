@@ -1,0 +1,62 @@
+import time
+import random
+import matplotlib.pyplot as plt
+from itertools import permutations
+
+
+
+def tsp(graph):
+    n = len(graph)
+    cities = list(range(n))
+    min_cost = float('inf')
+
+   
+    for perm in permutations(cities[1:]):  
+        path = [0] + list(perm) + [0]
+        cost = 0
+
+        for i in range(len(path) - 1):
+            cost += graph[path[i]][path[i+1]]
+
+        if cost < min_cost:
+            min_cost = cost
+
+    return min_cost
+
+
+
+
+graph = [
+    [0, 10, 15, 20],
+    [10, 0, 35, 25],
+    [15, 35, 0, 30],
+    [20, 25, 30, 0]
+]
+
+print("Minimum Cost:", tsp(graph))
+
+
+
+
+sizes = [3, 4, 5, 6]   
+times = []
+
+for n in sizes:
+  
+    graph = [[0 if i == j else random.randint(10, 50) for j in range(n)] for i in range(n)]
+
+    start = time.perf_counter()
+    tsp(graph)
+    times.append(time.perf_counter() - start)
+
+
+
+plt.figure(figsize=(8,5))
+plt.plot(sizes, times, marker='o')
+
+plt.xlabel("Number of Cities")
+plt.ylabel("Time (seconds)")
+plt.title("TSP Exponential Growth")
+plt.grid()
+
+plt.show()

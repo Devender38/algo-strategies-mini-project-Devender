@@ -1,0 +1,57 @@
+import time
+import random
+import matplotlib.pyplot as plt
+
+
+
+def knapsack(W, wt, val):
+    n = len(wt)
+
+  
+    dp = [[0 for _ in range(W+1)] for _ in range(n+1)]
+
+  
+    for i in range(1, n+1):
+        for w in range(W+1):
+            if wt[i-1] <= w:
+                dp[i][w] = max(val[i-1] + dp[i-1][w-wt[i-1]], dp[i-1][w])
+            else:
+                dp[i][w] = dp[i-1][w]
+
+    return dp[n][W]
+
+
+
+wt = [10, 20, 30]
+val = [60, 100, 120]
+W = 50
+
+print("Maximum Profit:", knapsack(W, wt, val))
+
+
+
+
+sizes = [5, 10, 15, 20, 25]
+times = []
+
+for size in sizes:
+    wt = [random.randint(1, 30) for _ in range(size)]
+    val = [random.randint(10, 200) for _ in range(size)]
+    W = 50
+
+    start = time.perf_counter()
+    knapsack(W, wt, val)
+    times.append(time.perf_counter() - start)
+
+
+
+
+plt.figure(figsize=(8,5))
+plt.plot(sizes, times, marker='o')
+
+plt.xlabel("Number of Items")
+plt.ylabel("Time (seconds)")
+plt.title("0/1 Knapsack (Dynamic Programming) Performance")
+plt.grid()
+
+plt.show()

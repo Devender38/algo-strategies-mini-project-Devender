@@ -1,0 +1,89 @@
+import time
+import random
+import matplotlib.pyplot as plt
+
+
+
+def bubble_sort(arr):
+    arr = arr.copy()
+    n = len(arr)
+    for i in range(n):
+        for j in range(0, n-i-1):
+            if arr[j] > arr[j+1]:
+                arr[j], arr[j+1] = arr[j+1], arr[j]
+    return arr
+
+
+def merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
+    mid = len(arr)//2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+    return merge(left, right)
+
+def merge(left, right):
+    result = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] < right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+    result.extend(left[i:])
+    result.extend(right[j:])
+    return result
+
+
+def quick_sort(arr):
+    if len(arr) <= 1:
+        return arr
+    pivot = arr[len(arr)//2]  
+    left = [x for x in arr if x < pivot]
+    middle = [x for x in arr if x == pivot]
+    right = [x for x in arr if x > pivot]
+    return quick_sort(left) + middle + quick_sort(right)
+
+
+
+
+sizes = [200, 400, 600, 800, 1000]   
+
+bubble_times = []
+merge_times = []
+quick_times = []
+
+for size in sizes:
+    arr = [random.randint(1, 10000) for _ in range(size)]
+
+    start = time.perf_counter()
+    bubble_sort(arr)
+    bubble_times.append(time.perf_counter() - start)
+
+    start = time.perf_counter()
+    merge_sort(arr)
+    merge_times.append(time.perf_counter() - start)
+
+    start = time.perf_counter()
+    quick_sort(arr)
+    quick_times.append(time.perf_counter() - start)
+
+
+
+
+plt.figure(figsize=(8,5))
+
+plt.plot(sizes, bubble_times, marker='o', label="Bubble Sort")
+plt.plot(sizes, merge_times, marker='o', label="Merge Sort")
+plt.plot(sizes, quick_times, marker='o', label="Quick Sort")
+
+plt.xlabel("Input Size")
+plt.ylabel("Time (seconds)")
+plt.title("Sorting Algorithm Comparison")
+plt.legend()
+plt.grid()
+
+plt.show()
+print("Graph saved as sorting_comparison.png")
